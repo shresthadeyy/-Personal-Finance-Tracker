@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>💰 Personal Finance Tracker</h1>
+    <p class="subtitle">Track income & expenses — stored safely in your browser</p>
+  </header>
+
+  <main class="container">
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card">
+        <h3>Total Income</h3>
+        <p id="total-income">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Total Expense</h3>
+        <p id="total-expense">₹0</p>
+      </div>
+      <div class="card balance">
+        <h3>Balance</h3>
+        <p id="balance">₹0</p>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <div class="filter-item">
+        <label for="monthFilter">Filter by month</label>
+        <input type="month" id="monthFilter" />
+      </div>
+      <div class="filter-item">
+        <button id="clearFilter" class="btn outline">Clear Filter</button>
+      </div>
+      <div class="filter-spacer"></div>
+      <div class="filter-item">
+        <button id="exportCSV" class="btn">Export CSV</button>
+      </div>
+      <div class="filter-item">
+        <label class="import-label btn outline">
+          Import CSV
+          <input type="file" id="importCSV" accept=".csv" hidden />
+        </label>
+      </div>
+    </section>
+
+    <!-- Add / Edit form -->
+    <section class="form-card">
+      <h2 id="formTitle">Add Transaction</h2>
+      <form id="txnForm">
+        <div class="grid">
+          <div>
+            <label>Type</label>
+            <select id="type" required>
+              <option value="income">Income</option>
+              <option value="expense" selected>Expense</option>
+            </select>
+          </div>
+          <div>
+            <label>Amount (₹)</label>
+            <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required />
+          </div>
+          <div>
+            <label>Category</label>
+            <select id="category" required>
+              <optgroup label="Income">
+                <option value="Salary">Salary</option>
+                <option value="Gift">Gift</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Other Income">Other Income</option>
+              </optgroup>
+              <optgroup label="Expense">
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+              </optgroup>
+            </select>
+          </div>
+          <div>
+            <label>Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="full">
+            <label>Note (optional)</label>
+            <input type="text" id="note" placeholder="e.g., Zomato lunch, Netflix, etc." />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn" id="saveBtn">Save</button>
+          <button type="button" class="btn subtle" id="resetBtn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Transactions table -->
+    <section class="table-card">
+      <div class="table-header">
+        <h2>Transactions</h2>
+        <input id="searchBox" class="search" type="text" placeholder="Search note/category…" />
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th class="right">Amount</th>
+              <th>Note</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="txnBody">
+            <!-- rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">No transactions yet. Add your first one above!</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Made with ❤️ in VS Code. Data stays in your browser (localStorage).</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
